@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+
+    /* Background image */
+    background-image: url('https://res.cloudinary.com/diep9dojt/image/upload/v1779346618/banana_wfmnsd.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game {
+    background: rgba(194, 194, 194, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    width: 320px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 18px;
+    margin: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2980b9;
+    transform: scale(1.05);
+}
+
+.result {
+    margin-top: 20px;
+}
+
+#winner {
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+    <h1>Rock Paper Scissors</h1>
+
+    <button onclick="playGame('rock')">✊ Rock</button>
+    <button onclick="playGame('paper')">✋ Paper</button>
+    <button onclick="playGame('scissors')">✌️ Scissors</button>
+
+    <div class="result">
+        <p id="player-choice"></p>
+        <p id="computer-choice"></p>
+        <h2 id="winner"></h2>
+    </div>
+</div>
+
+<script>
+function playGame(playerChoice) {
+
+    const choices = ['rock', 'paper', 'scissors'];
+
+    const computerChoice =
+        choices[Math.floor(Math.random() * 3)];
+
+    let result = '';
+
+    const winnerElement =
+        document.getElementById("winner");
+
+    if (playerChoice === computerChoice) {
+        result = "It's a Draw!";
+        winnerElement.style.color = "orange";
+    }
+
+    else if (
+        (playerChoice === 'rock' && computerChoice === 'scissors') ||
+        (playerChoice === 'paper' && computerChoice === 'rock') ||
+        (playerChoice === 'scissors' && computerChoice === 'paper')
+    ) {
+        result = "You Win!";
+        winnerElement.style.color = "green";
+    }
+
+    else {
+        result = "Computer Wins!";
+        winnerElement.style.color = "red";
+    }
+
+    document.getElementById("player-choice").innerText =
+        "Your Choice: " + playerChoice;
+
+    document.getElementById("computer-choice").innerText =
+        "Computer Choice: " + computerChoice;
+
+    winnerElement.innerText = result;
+}
+</script>
+
+</body>
+</html>
